@@ -1,0 +1,64 @@
+create table dept100(
+deptno int,
+dname varchar(50) not null,
+location varchar(30),
+dept_project varchar(100) default 'coreJava',
+constraint b1 primary key(deptno),
+constraint b2 check(location in('del','kol','che')),
+constraint b3 check(dept_project not in('html','css','js'))
+);
+
+create table emp100(
+empno int,
+edeptno int,
+ename varchar(25),
+salary int not null,
+comm int default 100,
+address varchar(30) not null,
+constraint e1 primary key(empno),
+constraint e2 foreign key(edeptno) references dept100(deptno),
+constraint e3 check (salary>=20000),
+constraint e4 check (comm <salary * 0.5),
+constraint e5 check(address in ('del','kol','che'))
+);
+
+insert into dept100 values(
+10,'IT','del','Python'),
+(20,'HR','kol','Profile Management'),
+(30,'Acc','che','Acc Mangement');
+
+
+insert into emp100 values(101,10,'Sadia',25000,5000,'del'),
+(202,10,'Chan',27000,4000,'del'),
+(303,10,'Firni',21000,3000,'kol'),
+(404,20,'Paro',35000,7000,'kol'),
+(505,20,'Shub',30000,2500,'kol'),
+(606,20,'Ashi',20000,4000,'del'),
+(707,30,'Sri',23000,3000,'che'),
+(808,30,'saad',20000,2500,'che'),
+(909,30,'zeb',27500,3500,'che');
+
+
+create table orders(
+order_id int primary key,
+customer_id int,
+order_date varchar(20),
+amount int);
+
+insert into orders  values(
+1,101,'2025-01-01',100),
+(2,102,'2025-01-02',200),
+(3,103,'2025-01-03',300),
+(4,104,'2025-01-04',400),
+(5,105,'2025-01-05',500),
+(6,106,'2025-01-06',600);
+
+/*d total amount spent by each custom*/
+
+select sum(amount) Total from orders group by customer_id;
+
+insert into orders value(7,101,'2025-01-07',700),
+(8,101,'2025-01-08',750);
+
+select sum(amount) Total from orders group by customer_id,order_date having Total>1000;
+

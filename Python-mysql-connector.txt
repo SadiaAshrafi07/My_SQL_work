@@ -1,0 +1,130 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\Anudip> cd\
+PS C:\> cmd
+Microsoft Windows [Version 10.0.26200.9168]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\>
+C:\>
+C:\>
+C:\>python --version
+Python 3.13.13
+
+C:\>python -m venv dbpy
+
+C:\>cd dbpy
+
+C:\dbpy>cd Scripts
+
+C:\dbpy\Scripts>activate
+
+(dbpy) C:\dbpy\Scripts>cd..
+
+(dbpy) C:\dbpy>md codes && cd codes
+
+(dbpy) C:\dbpy\codes>pip install mysql-connector-python
+Collecting mysql-connector-python
+  Downloading mysql_connector_python-26.7.0-cp313-cp313-win_amd64.whl.metadata (11 kB)
+Downloading mysql_connector_python-26.7.0-cp313-cp313-win_amd64.whl (17.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.7/17.7 MB 63.5 MB/s  0:00:00
+Installing collected packages: mysql-connector-python
+Successfully installed mysql-connector-python-26.7.0
+
+[notice] A new release of pip is available: 26.0.1 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+(dbpy) C:\dbpy\codes> python.exe -m pip install --upgrade pip
+Requirement already satisfied: pip in C:\dbpy\Lib\site-packages (26.0.1)
+Collecting pip
+  Downloading pip-26.2.1-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.2.1-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 36.3 MB/s  0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 26.0.1
+    Uninstalling pip-26.0.1:
+      Successfully uninstalled pip-26.0.1
+Successfully installed pip-26.2.1
+
+(dbpy) C:\dbpy\codes>pip show mysql-connector-python
+Name: mysql-connector-python
+Version: 26.7.0
+Summary: A self-contained Python driver for communicating with MySQL servers, using an API that is compliant with the Python Database API Specification v2.0 (PEP 249).
+Home-page: https://dev.mysql.com/doc/connector-python/en/
+Author: Oracle and/or its affiliates
+Author-email:
+License: GNU GPLv2 (with FOSS License Exception)
+Location: C:\dbpy\Lib\site-packages
+Requires:
+Required-by:
+
+(dbpy) C:\dbpy\codes>code .
+
+(dbpy) C:\dbpy\codes>python app.py
+Traceback (most recent call last):
+  File "C:\dbpy\Lib\site-packages\mysql\connector\connection_cext.py", line 354, in _open_connection
+    self._cmysql.connect(**cnx_kwargs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+_mysql_connector.MySQLInterfaceError: Unknown database 'empt_dept'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dbpy\codes\app.py", line 3, in <module>
+    conn=m.connect(
+    user='root',
+    ...<4 lines>...
+
+    )
+  File "C:\dbpy\Lib\site-packages\mysql\connector\pooling.py", line 322, in connect
+    return CMySQLConnection(*args, **kwargs)
+  File "C:\dbpy\Lib\site-packages\mysql\connector\connection_cext.py", line 142, in __init__
+    self.connect(**kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\dbpy\Lib\site-packages\mysql\connector\abstracts.py", line 1604, in connect
+    self._open_connection()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\dbpy\Lib\site-packages\mysql\connector\connection_cext.py", line 360, in _open_connection
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1049 (42000): Unknown database 'empt_dept'
+
+(dbpy) C:\dbpy\codes>python app.py
+Python MYSQL is connected!!
+
+(dbpy) C:\dbpy\codes>python app.py
+Python MYSQL is connected!!
+(7369, 'SMITH', 'CLERK', 7902, datetime.date(1980, 12, 17), Decimal('800.00'), None, 20)
+(7499, 'ALLEN', 'SALESMAN', 7698, datetime.date(1981, 2, 20), Decimal('1600.00'), Decimal('300.00'), 30)
+(7521, 'WARD', 'SALESMAN', 7698, datetime.date(1981, 2, 22), Decimal('1250.00'), Decimal('500.00'), 30)
+(7566, 'JONES', 'MANAGER', 7839, datetime.date(1981, 2, 10), Decimal('2975.00'), None, 20)
+(7654, 'MARTIN', 'SALESMAN', 7698, datetime.date(1981, 2, 25), Decimal('1250.00'), Decimal('1400.00'), 30)
+(7698, 'BLAKE', 'MANAGER', 7839, datetime.date(1981, 2, 27), Decimal('2850.00'), None, 30)
+(7782, 'CLARK', 'MANAGER', 7839, datetime.date(1981, 2, 15), Decimal('2450.00'), None, 10)
+(7788, 'SCOTT', 'ANALYST', 7566, datetime.date(1981, 5, 20), Decimal('3000.00'), None, 20)
+(7839, 'KING', 'PRESIDENT', None, datetime.date(1981, 7, 20), Decimal('5000.00'), None, 10)
+(7844, 'TURNER', 'SALESMAN', 7698, datetime.date(1986, 2, 20), Decimal('1500.00'), Decimal('0.00'), 30)
+(7876, 'ADAMS', 'CLERK', 7788, datetime.date(1987, 2, 20), Decimal('1100.00'), None, 20)
+(7900, 'JAMES', 'CLERK', 7698, datetime.date(1988, 2, 20), Decimal('950.00'), None, 30)
+(7902, 'FORD', 'ANALYST', 7566, datetime.date(1985, 4, 20), Decimal('3000.00'), None, 20)
+(7934, 'MILLER', 'CLERK', 7782, datetime.date(1983, 7, 20), Decimal('1300.00'), None, 10)
+
+(dbpy) C:\dbpy\codes>python app.py
+Python MYSQL is connected!!
+<class 'list'>
+20
+
+(dbpy) C:\dbpy\codes>python app.py
+Python MYSQL is connected!!
+<class 'list'>
+20
+
+(dbpy) C:\dbpy\codes>python app.py
+Python MYSQL is connected!!
+<class 'list'>
+(7369, 'SMITH', 'CLERK', 7902, datetime.date(1980, 12, 17), Decimal('800.00'), None, 20)
+
+(dbpy) C:\dbpy\codes>

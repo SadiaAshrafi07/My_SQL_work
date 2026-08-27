@@ -1,0 +1,362 @@
+MySQL Shell 9.7.0
+
+Copyright (c) 2016, 2026, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  SQL > \connect root@localhost:3306
+Creating a session to 'root@localhost:3306'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 9
+Server version: 9.7.0 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > show databases;
++---------------------+
+| Database            |
++---------------------+
+| anudip              |
+| anudip_demo         |
+| assignment          |
+| classicmodels       |
+| emp_dept            |
+| employee_management |
+| friday              |
+| information_schema  |
+| joining1626         |
+| mysql               |
+| performance_schema  |
+| pydemo              |
+| road_accident       |
+| sakila              |
+| subquery1626        |
+| sys                 |
+| thursday            |
+| wednesday           |
+| world               |
++---------------------+
+19 rows in set (0.0011 sec)
+ MySQL  localhost:3306 ssl  SQL > use emp_dept;
+Default schema set to `emp_dept`.
+Fetching global names, object names from `emp_dept` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  emp_dept  SQL > desc dept;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| DEPTNO | int         | NO   | PRI | NULL    |       |
+| DNAME  | varchar(14) | YES  |     | NULL    |       |
+| LOC    | varchar(13) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+3 rows in set (0.0033 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > desc emp;
++----------+--------------+------+-----+---------+-------+
+| Field    | Type         | Null | Key | Default | Extra |
++----------+--------------+------+-----+---------+-------+
+| EMPNO    | int          | NO   | PRI | NULL    |       |
+| ENAME    | varchar(10)  | YES  |     | NULL    |       |
+| JOB      | varchar(9)   | YES  |     | NULL    |       |
+| MGR      | int          | YES  |     | NULL    |       |
+| HIREDATE | date         | YES  |     | NULL    |       |
+| SAL      | decimal(7,2) | YES  |     | NULL    |       |
+| COMM     | decimal(7,2) | YES  |     | NULL    |       |
+| DEPTNO   | int          | YES  | MUL | NULL    |       |
++----------+--------------+------+-----+---------+-------+
+8 rows in set (0.0015 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table un1(a int unique,b varchar(22));
+Query OK, 0 rows affected (0.0207 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL >
+ MySQL  localhost:3306 ssl  emp_dept  SQL >
+ MySQL  localhost:3306 ssl  emp_dept  SQL >
+ MySQL  localhost:3306 ssl  emp_dept  SQL > desc un1;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| a     | int         | YES  | UNI | NULL    |       |
+| b     | varchar(22) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+2 rows in set (0.0012 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un1 values(1,'a');
+Query OK, 1 row affected (0.0091 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un1 values(2,'b');
+Query OK, 1 row affected (0.0022 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un1 values(3,'cc');
+Query OK, 1 row affected (0.0022 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from un1;
++---+----+
+| a | b  |
++---+----+
+| 1 | a  |
+| 2 | b  |
+| 3 | cc |
++---+----+
+3 rows in set (0.0005 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un1 values(3,'sad');
+ERROR: 1062 (23000): Duplicate entry '3' for key 'un1.a'
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un1 values(null,'sad');
+Query OK, 1 row affected (0.0043 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from un1;
++------+-----+
+| a    | b   |
++------+-----+
+|    1 | a   |
+|    2 | b   |
+|    3 | cc  |
+| NULL | sad |
++------+-----+
+4 rows in set (0.0005 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > delete from un1 where a=null;
+Query OK, 0 rows affected (0.0005 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > delete from un1 where a is null;
+Query OK, 1 row affected (0.0044 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from un1;
++---+----+
+| a | b  |
++---+----+
+| 1 | a  |
+| 2 | b  |
+| 3 | cc |
++---+----+
+3 rows in set (0.0004 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un1 values(null,'sad');
+Query OK, 1 row affected (0.0177 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un1 values(null,'rrr');
+Query OK, 1 row affected (0.0021 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un1 values(null,'aaa');
+Query OK, 1 row affected (0.0043 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from un1;
++------+-----+
+| a    | b   |
++------+-----+
+|    1 | a   |
+|    2 | b   |
+|    3 | cc  |
+| NULL | sad |
+| NULL | rrr |
+| NULL | aaa |
++------+-----+
+6 rows in set (0.0004 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > update un1 set a='anudip' where b='cc';
+ERROR: 1366 (HY000): Incorrect integer value: 'anudip' for column 'a' at row 3
+ MySQL  localhost:3306 ssl  emp_dept  SQL > update un1 set a=100 where b='sad';
+Query OK, 1 row affected (0.0018 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from un1;
++------+-----+
+| a    | b   |
++------+-----+
+|    1 | a   |
+|    2 | b   |
+|    3 | cc  |
+|  100 | sad |
+| NULL | rrr |
+| NULL | aaa |
++------+-----+
+6 rows in set (0.0004 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un1 values(default,default);
+Query OK, 1 row affected (0.0048 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from un1;
++------+------+
+| a    | b    |
++------+------+
+|    1 | a    |
+|    2 | b    |
+|    3 | cc   |
+|  100 | sad  |
+| NULL | rrr  |
+| NULL | aaa  |
+| NULL | NULL |
++------+------+
+7 rows in set (0.0006 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un1(a) values(default);
+Query OK, 1 row affected (0.0043 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from un1;
++------+------+
+| a    | b    |
++------+------+
+|    1 | a    |
+|    2 | b    |
+|    3 | cc   |
+|  100 | sad  |
+| NULL | rrr  |
+| NULL | aaa  |
+| NULL | NULL |
+| NULL | NULL |
++------+------+
+8 rows in set (0.0004 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > alter table un1 add constraint b1 unique(id);
+ERROR: 1072 (42000): Key column 'id' doesn't exist in table
+ MySQL  localhost:3306 ssl  emp_dept  SQL > alter table un1 add constraint b1 unique(a);
+Query OK, 0 rows affected, 1 warning (0.0295 sec)
+
+Records: 0  Duplicates: 0  Warnings: 1
+Warning (code 1831): Duplicate index 'b1' defined on the table 'emp_dept.un1'. This is deprecated and will be disallowed in a future release.
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table un3(a int,b int,c int,d int,e int,constraint po unique(a,b,c));
+
+Query OK, 0 rows affected (0.0174 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > desc un3;
++-------+------+------+-----+---------+-------+
+| Field | Type | Null | Key | Default | Extra |
++-------+------+------+-----+---------+-------+
+| a     | int  | YES  | MUL | NULL    |       |
+| b     | int  | YES  |     | NULL    |       |
+| c     | int  | YES  |     | NULL    |       |
+| d     | int  | YES  |     | NULL    |       |
+| e     | int  | YES  |     | NULL    |       |
++-------+------+------+-----+---------+-------+
+5 rows in set (0.0019 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un3 values(1,2,3,4,5);
+Query OK, 1 row affected (0.0048 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un3 values(1,2,3,4,5);
+ERROR: 1062 (23000): Duplicate entry '1-2-3' for key 'un3.po'
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un3 values(11,2,3,4,5);
+Query OK, 1 row affected (0.0046 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un3 values(11,22,3,4,5);
+Query OK, 1 row affected (0.0080 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un3 values(1,2,33,4,5);
+Query OK, 1 row affected (0.0039 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un3 values(1,2,33,4,5);
+ERROR: 1062 (23000): Duplicate entry '1-2-33' for key 'un3.po'
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from un3;
++----+----+----+---+---+
+| a  | b  | c  | d | e |
++----+----+----+---+---+
+|  1 |  2 |  3 | 4 | 5 |
+| 11 |  2 |  3 | 4 | 5 |
+| 11 | 22 |  3 | 4 | 5 |
+|  1 |  2 | 33 | 4 | 5 |
++----+----+----+---+---+
+4 rows in set (0.0004 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un3 values(9,9,9,4,5);
+Query OK, 1 row affected (0.0090 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un3 values(9,null,9,4,5);
+Query OK, 1 row affected (0.0030 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un3 values(9,null,9,4,5);
+Query OK, 1 row affected (0.0041 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un3 values(9,null,null,4,5);
+Query OK, 1 row affected (0.0021 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from un3;
++----+------+------+---+---+
+| a  | b    | c    | d | e |
++----+------+------+---+---+
+|  1 |    2 |    3 | 4 | 5 |
+| 11 |    2 |    3 | 4 | 5 |
+| 11 |   22 |    3 | 4 | 5 |
+|  1 |    2 |   33 | 4 | 5 |
+|  9 |    9 |    9 | 4 | 5 |
+|  9 | NULL |    9 | 4 | 5 |
+|  9 | NULL |    9 | 4 | 5 |
+|  9 | NULL | NULL | 4 | 5 |
++----+------+------+---+---+
+8 rows in set (0.0004 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table un4(a int,b int,c int,d int,e int,f int,constraint t1 unique(a,b,c),constraint t2 unique(d,e,f),constraint t3 unique(a,d,c));
+Query OK, 0 rows affected (0.0271 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > desc un4;
++-------+------+------+-----+---------+-------+
+| Field | Type | Null | Key | Default | Extra |
++-------+------+------+-----+---------+-------+
+| a     | int  | YES  | MUL | NULL    |       |
+| b     | int  | YES  |     | NULL    |       |
+| c     | int  | YES  |     | NULL    |       |
+| d     | int  | YES  | MUL | NULL    |       |
+| e     | int  | YES  |     | NULL    |       |
+| f     | int  | YES  |     | NULL    |       |
++-------+------+------+-----+---------+-------+
+6 rows in set (0.0019 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un4 values(
+                                         -> 1,2,3,4,5,6),
+                                         -> (11,2,3,4,55,6),
+                                         -> (66,2,3,4,5,6);
+ERROR: 1062 (23000): Duplicate entry '4-5-6' for key 'un4.t2'
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into un4 values( 1,2,3,4,5,6), (11,2,3,4,55,6), (66,2,3,4,53,6);
+Query OK, 3 rows affected (0.0043 sec)
+
+Records: 3  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from un4;
++----+---+---+---+----+---+
+| a  | b | c | d | e  | f |
++----+---+---+---+----+---+
+|  1 | 2 | 3 | 4 |  5 | 6 |
+| 11 | 2 | 3 | 4 | 55 | 6 |
+| 66 | 2 | 3 | 4 | 53 | 6 |
++----+---+---+---+----+---+
+3 rows in set (0.0006 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table k1(ud int unique not null,name varchar(20));
+Query OK, 0 rows affected (0.0095 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table k2(id int primary key ,name varchar(20) unique default 'sadia');
+Query OK, 0 rows affected (0.0252 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > desc k2;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| id    | int         | NO   | PRI | NULL    |       |
+| name  | varchar(20) | YES  | UNI | sadia   |       |
++-------+-------------+------+-----+---------+-------+
+2 rows in set (0.0018 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table k3(id int primary key default null ,name varchar(20) unique default 'sadia');
+ERROR: 1067 (42000): Invalid default value for 'id'
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table k3(id int primary key default 23 ,name varchar(20) unique default 'sadia');
+Query OK, 0 rows affected (0.0216 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > desc k3;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| id    | int         | NO   | PRI | 23      |       |
+| name  | varchar(20) | YES  | UNI | sadia   |       |
++-------+-------------+------+-----+---------+-------+
+2 rows in set (0.0017 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into k3 values(default,default);
+Query OK, 1 row affected (0.0087 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from k3;
++----+-------+
+| id | name  |
++----+-------+
+| 23 | sadia |
++----+-------+
+1 row in set (0.0005 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into k3(name) values('ab');
+ERROR: 1062 (23000): Duplicate entry '23' for key 'k3.PRIMARY'
+ MySQL  localhost:3306 ssl  emp_dept  SQL > alter table k3 modify id int default 789;
+Query OK, 0 rows affected (0.0066 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  emp_dept  SQL > insert into k3(name) values('ab');
+Query OK, 1 row affected (0.0041 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > select * from k3;
++-----+-------+
+| id  | name  |
++-----+-------+
+| 789 | ab    |
+|  23 | sadia |
++-----+-------+
+2 rows in set (0.0004 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table k4(
+                                         -> a int
+                                         -> ,b int,c int,d int,
+                                         -> constraint y1 primary key(a,b),
+                                         -> constraint y2 primary key(c,d);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 5
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table k4( a int ,b int,c int,d int, constraint y1 primary key(a,b), constraint y2 primary key(c,d));
+ERROR: 1068 (42000): Multiple primary key defined
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table k4( a int ,b int,c int,d int, constraint y1 primary key(a,b));
+Query OK, 0 rows affected (0.0110 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > desc k4;
++-------+------+------+-----+---------+-------+
+| Field | Type | Null | Key | Default | Extra |
++-------+------+------+-----+---------+-------+
+| a     | int  | NO   | PRI | NULL    |       |
+| b     | int  | NO   | PRI | NULL    |       |
+| c     | int  | YES  |     | NULL    |       |
+| d     | int  | YES  |     | NULL    |       |
++-------+------+------+-----+---------+-------+
+4 rows in set (0.0021 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table k5( id int primary key unique not null default 123);
+Query OK, 0 rows affected (0.0228 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > create table k6( id int primary key default 123);
+Query OK, 0 rows affected (0.0106 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > drop table k5;
+Query OK, 0 rows affected (0.0133 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL > drop table k6;
+Query OK, 0 rows affected (0.0123 sec)
+ MySQL  localhost:3306 ssl  emp_dept  SQL >
+ MySQL  localhost:3306 ssl  emp_dept  SQL > p
